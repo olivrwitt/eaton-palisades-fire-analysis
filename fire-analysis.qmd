@@ -21,6 +21,8 @@ Satellite imagery is an increasingly important tool for environmental monitoring
 
 While true color imagery (simple photographs) are useful, false color imagery enables a wider variety of questions to be answered with satellite data.  True color imagery (as the name suggests) visualizes color bands as the correspinding colors (red appears red, blue appears blue, etc.).  False color imagery, on the other hand, allows us to utilize non-visible wavelenghts by assigning colors to bands based on whatever best visualizes the question at hand (i.e. near-infrared becomes green, short-wave infrared becomes blue, etc.).[^1]  A common false-color pattern used for visualizing wildfire impacts visualizes shortwave infrared as red, near infrared as green, and green light as blue.  This helps newly burned land show up prominently.
 
+# Background - EJI
+
 # Background - the Fires
 In early January 2025, two destructive wildfires broke out in the Los Angeles area: the Eaton fire in Altadena and the Palisades fire in Pacific Palisades.  These fires burned tens of thousands of acres of land, destroyed numerous homes and businesses, and claimed 31 lives[^2] [^3] [^4].
 
@@ -35,13 +37,8 @@ These datasets were downloaded from the official website of the [County of Los A
 # The goal
 
 
-### 
-Grading comment:
-Highlights, objectives or purpose section should include information about the EJI analysis, not only Landsat analysis
-###
-
-
-# Workflow Overview
+# Satellite Anaysis
+## Workflow Overview
 1.  Import the data (geopandas for fire area shapefiles and xarray for satellite data)
 2.  Restore geospatial information to the satellite data (`landsat`) using `landsat = landsat.rio.write_crs(landsat.spatial_ref.crs_wkt)`
 3.  Remove NA values and resolve outliers
@@ -49,25 +46,30 @@ Highlights, objectives or purpose section should include information about the E
 5.  Plot false color image (SWIR = red, NIR = green, red = blue)
 6.  Reproject vector data to overlay fire perimeters onto the false color image
 
-# Technical Approach
 ## Load all necessary libraries
 We need `numpy` and `pandas` for data wrangling and analysis, `geopandas` to work with spatial data, `xarray` for the landsat satellite raster data, and `matplot.pyplot` for plotting.
 ```{python}
 import os
+
+# Solve proj/conda environment mismatch to aid plotting in correct CRS later on
 os.environ["PROJ_DATA"] = "/Applications/anaconda3/envs/eds220-env/share/proj"
-os.environ["PROJ_LIB"] = "/Applications/anaconda3/envs/eds220-env/share/proj"
-# packages
+os.environ.pop("PROJ_LIB", None)
+
+# Import libraries for data manipulation
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 import geopandas as gpd
 import xarray as xr
+# Import libraries for plotting
+import warnings
+from matplotlib_map_utils.core.north_arrow import north_arrow
+import matplotlib.pyplot as plt
 ```
 
 ## Load the data
 Using `geopandas` (`gpd`) for the fire perimeter shapefiles, and `xarray` (`xr`) for the satellite raster data
 ```{python}
-# data
+# Data
 fp = os.path.join("data", "Eaton_Perimeter_20250121", "Eaton_Perimeter_20250121.shp")
 eaton = gpd.read_file(fp)
 fp = os.path.join("data", "Palisades_Perimieter_20250121", "Palisades_Perimieter_20250121.shp")
@@ -76,7 +78,7 @@ landsat = xr.open_dataset("data/landsat8-2025-02-23-palisades-eaton.nc")
 ```
 
 ## Data cleaning and wrangling
-First, we need to restore geographic information to the landsat/satellite data so that we can correctly plot the fire perimeters on top of it.  To do this, we use `landsat = landsat.rio.write_crs(landsat.spatial_ref.crs_wkt)`, since the spatial information is stored in the `spatial_ref.crs_wkt` attribute of `landsat`.
+First, we need to restore geographic information to the Landsat satellite data so that we can correctly plot the fire perimeters on top of it.  The Landsat file's spatial information is stored in the `spatial_ref.crs_wkt` attribute.  To access the spatial information and give the data the correct CRS, we use: 
 ```{python}
 # restore geo info to landsat
 landsat = landsat.rio.write_crs(landsat.spatial_ref.crs_wkt)
@@ -88,10 +90,8 @@ landsat = landsat.fillna(0)
 ```
 
 ## True color image
-Plot true color image (red = red, green = green, blue = blue)using `plot.imshow`.  We use `robust=TRUE` so that xarray sets the color stretch using the 2nd and 98th percentiles of the data instead of the absolute min and max.  Otherwise, the image would appear completely washed out.  We also use `matplotlib_map_utils` to add a compass to the map.
+Plot true color image (red = red, green = green, blue = blue) using `plot.imshow`.  We use `robust=TRUE` so that xarray sets the color stretch using the 2nd and 98th percentiles of the data instead of the absolute min and max.  Otherwise, the image would appear completely washed out.  We also use `matplotlib_map_utils` to add a compass to the map.
 ```{python}
-import warnings
-from matplotlib_map_utils.core.north_arrow import north_arrow
 warnings.filterwarnings("ignore", message="A value for degrees was supplied")
 # Create truecolor dataarray to plot
 truecolor = landsat[['red', 'green', 'blue']].to_dataarray()
@@ -182,12 +182,21 @@ north_arrow(
 plt.show()
 ```
 
-# Conclusions
+## Conclusions
 In the false color map, burn scars show up as prominent red patches, while vegetated areas reflect green.  Burn scars can be difficult to distinguish from dry/bare soil in a true color image.  Since burned land preferentially reflects SWIR, false color imagery in which SWIR (Short Wave Infrared) band is visulized as red allows the burned patches show up prominently.
 
 Geographically, this map depicts Los Angeles county.  The black section in the bottom left corner is the Pacific Ocean, bordering on Santa Monica directly below the Palisades Fire burn scar.  The map is roughly centered on downtown Los Angeles.
 
 Based on this map, we can see the true enormous extent of the burn scars left by the Eaton and Palisades fires.
+
+# EJI Analysis
+## Workflow overview
+## Load all necessary libraries
+## Load the data
+## Data cleaning and wrangling
+## Conclusions
+
+# Reflection
 
 # More
 Further analysis and information is available in the [GitHub repository](https://github.com/olivrwitt/eaton-palisades-fire-analysis) associated with this project.
