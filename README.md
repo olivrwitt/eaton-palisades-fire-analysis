@@ -1,13 +1,12 @@
 # Visualizing the 2025 Eaton and Palisades Fires Using True and False Color Satellite Imagery
-Analyzing the impact of the Eaton and Palisades fires using satellite imagery
 
+![Fighting the Palisades Fire](eaton-palisades-fire-analysis/media/palisades.webp)
 
 ### Authors
 Code and analysis written by Oliver Witt, for an assignment written by Carmen Galaz García for the course EDS220 Environmental Data, part of the UCSB Bren School MEDS Curriculum. 
 
-
 ### About
-The aim of this workflow is to create false color imagery to visualize fire scars left by the 2025 Eaton Fire and Palisades Fire in Los Angeles, CA.  This repository contains all necessary code, data, and analysis for this purpose.
+The aim of this workflow is to create false color imagery to visualize fire scars left by the 2025 Eaton Fire and Palisades Fire in Los Angeles, CA.  This workflow also looks at environmental justice aspects of the fires' impacts.  This repository contains all necessary code, data, and analysis for this purpose.
 
 ### Repository Structure
 The repository structure is shown below:
@@ -15,6 +14,56 @@ The repository structure is shown below:
 .
 ├── README.md
 ├── data
+│   ├── EJI_2024_California
+│   │   ├── EJI_2024_California.gdb
+│   │   │   ├── a00000001.TablesByName.atx
+│   │   │   ├── a00000001.gdbindexes
+│   │   │   ├── a00000001.gdbtable
+│   │   │   ├── a00000001.gdbtablx
+│   │   │   ├── a00000002.gdbtable
+│   │   │   ├── a00000002.gdbtablx
+│   │   │   ├── a00000003.gdbindexes
+│   │   │   ├── a00000003.gdbtable
+│   │   │   ├── a00000003.gdbtablx
+│   │   │   ├── a00000004.CatItemsByPhysicalName.atx
+│   │   │   ├── a00000004.CatItemsByType.atx
+│   │   │   ├── a00000004.FDO_UUID.atx
+│   │   │   ├── a00000004.gdbindexes
+│   │   │   ├── a00000004.gdbtable
+│   │   │   ├── a00000004.gdbtablx
+│   │   │   ├── a00000004.horizon
+│   │   │   ├── a00000004.spx
+│   │   │   ├── a00000005.CatItemTypesByName.atx
+│   │   │   ├── a00000005.CatItemTypesByParentTypeID.atx
+│   │   │   ├── a00000005.CatItemTypesByUUID.atx
+│   │   │   ├── a00000005.gdbindexes
+│   │   │   ├── a00000005.gdbtable
+│   │   │   ├── a00000005.gdbtablx
+│   │   │   ├── a00000006.CatRelsByDestinationID.atx
+│   │   │   ├── a00000006.CatRelsByOriginID.atx
+│   │   │   ├── a00000006.CatRelsByType.atx
+│   │   │   ├── a00000006.FDO_UUID.atx
+│   │   │   ├── a00000006.gdbindexes
+│   │   │   ├── a00000006.gdbtable
+│   │   │   ├── a00000006.gdbtablx
+│   │   │   ├── a00000007.CatRelTypesByBackwardLabel.atx
+│   │   │   ├── a00000007.CatRelTypesByDestItemTypeID.atx
+│   │   │   ├── a00000007.CatRelTypesByForwardLabel.atx
+│   │   │   ├── a00000007.CatRelTypesByName.atx
+│   │   │   ├── a00000007.CatRelTypesByOriginItemTypeID.atx
+│   │   │   ├── a00000007.CatRelTypesByUUID.atx
+│   │   │   ├── a00000007.gdbindexes
+│   │   │   ├── a00000007.gdbtable
+│   │   │   ├── a00000007.gdbtablx
+│   │   │   ├── a00000009.gdbindexes
+│   │   │   ├── a00000009.gdbtable
+│   │   │   ├── a00000009.gdbtablx
+│   │   │   ├── a00000009.horizon
+│   │   │   ├── a00000009.spx
+│   │   │   ├── gdb
+│   │   │   └── timestamps
+│   │   ├── EJI_DATADICTIONARY_2024.csv
+│   │   └── EJI_DATADICTIONARY_2024.xlsx
 │   ├── Eaton_Perimeter_20250121
 │   │   ├── Eaton_Perimeter_20250121.cpg
 │   │   ├── Eaton_Perimeter_20250121.dbf
@@ -30,12 +79,17 @@ The repository structure is shown below:
 │   │   ├── Palisades_Perimieter_20250121.shx
 │   │   └── Palisades_Perimieter_20250121.xml
 │   └── landsat8-2025-02-23-palisades-eaton.nc
-└── fire-analysis.qmd
+├── eji.qmd
+├── fire-analysis.qmd
+└── media
+    └── palisades.webp
 ```
 
 Data is stored in the "data" folder.
 The `landsat8-2025-02-23-palisades-eaton.nc` data set is a simplified collection of bands (red, green, blue, near-infrared and shortwave infrared) from the Landsat Collection 2 Level-2 atmospherically corrected surface reflectance data, collected by the Landsat 8 satellite.
 The Eaton and Palisades shapefiles contain the perimeters of their respective fire areas.
+
+Images are stored in the "media" folder.
 
 Final output blog post can be found in `fire-analysis.qmd`
 
