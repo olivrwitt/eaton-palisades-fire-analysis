@@ -79,10 +79,11 @@ The repository structure is shown below:
 │   │   ├── Palisades_Perimieter_20250121.shx
 │   │   └── Palisades_Perimieter_20250121.xml
 │   └── landsat8-2025-02-23-palisades-eaton.nc
-├── eji.qmd
+├── eji.ipynb
 ├── fire-analysis.qmd
-└── media
-    └── palisades.webp
+├── media
+│   └── palisades.webp
+└── satellite.ipynb
 ```
 
 Data is stored in the "data" folder.
@@ -91,7 +92,11 @@ The Eaton and Palisades shapefiles contain the perimeters of their respective fi
 
 Images are stored in the "media" folder.
 
-Final output blog post can be found in `fire-analysis.qmd`
+Full code and workflow for satellite imagery analysis can be found in `satellite.ipynb`.
+
+Full code and workflow for EJI (environmental justice) analysis can be found in `eji.ipynb`.
+
+Final output blog post can be found in `fire-analysis.qmd`.
 
 ### Data
 
