@@ -1,6 +1,6 @@
 # Visualizing the 2025 Eaton and Palisades Fires Using True and False Color Satellite Imagery
 
-![Fighting the Palisades Fire](eaton-palisades-fire-analysis/media/palisades.webp)
+![Fighting the Palisades Fire](media/palisades.webp)
 
 ### Authors
 Code and analysis written by Oliver Witt, for an assignment written by Carmen Galaz García for the course EDS220 Environmental Data, part of the UCSB Bren School MEDS Curriculum. 
