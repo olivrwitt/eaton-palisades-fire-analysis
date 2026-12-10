@@ -326,7 +326,7 @@ Looking at the Palisades fire perimeter, it is evident that this fire impacted a
 # More
 Further analysis and information is available in the [GitHub repository](https://github.com/olivrwitt/eaton-palisades-fire-analysis) associated with this project.
 
-# Footnotes and References
+
 [^1]: NASA Earth Observatory. "Why Is That Forest Red and That Cloud Blue? How to Interpret a False-Color Satellite Image." NASA Earth Observatory, March 14, 2014. Last updated December 8, 2025. [https://science.nasa.gov/earth/earth-observatory/how-to-interpret-a-false-color-satellite-image/](https://science.nasa.gov/earth/earth-observatory/how-to-interpret-a-false-color-satellite-image/).
 
 [^2]: Agency for Toxic Substances and Disease Registry, "Environmental Justice Index," Place and Health: Geospatial Research, Analysis, and Services Program (GRASP), last reviewed December 2, 2024, [https://www.atsdr.cdc.gov/place-health/php/eji/index.html](https://www.atsdr.cdc.gov/place-health/php/eji/index.html).
