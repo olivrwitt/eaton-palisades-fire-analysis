@@ -11,57 +11,11 @@ The aim of this workflow is to create false color imagery to visualize fire scar
 ### Repository Structure
 The repository structure is shown below:
 ```{bash}
-.
+..
 ├── README.md
 ├── data
 │   ├── EJI_2024_California
 │   │   ├── EJI_2024_California.gdb
-│   │   │   ├── a00000001.TablesByName.atx
-│   │   │   ├── a00000001.gdbindexes
-│   │   │   ├── a00000001.gdbtable
-│   │   │   ├── a00000001.gdbtablx
-│   │   │   ├── a00000002.gdbtable
-│   │   │   ├── a00000002.gdbtablx
-│   │   │   ├── a00000003.gdbindexes
-│   │   │   ├── a00000003.gdbtable
-│   │   │   ├── a00000003.gdbtablx
-│   │   │   ├── a00000004.CatItemsByPhysicalName.atx
-│   │   │   ├── a00000004.CatItemsByType.atx
-│   │   │   ├── a00000004.FDO_UUID.atx
-│   │   │   ├── a00000004.gdbindexes
-│   │   │   ├── a00000004.gdbtable
-│   │   │   ├── a00000004.gdbtablx
-│   │   │   ├── a00000004.horizon
-│   │   │   ├── a00000004.spx
-│   │   │   ├── a00000005.CatItemTypesByName.atx
-│   │   │   ├── a00000005.CatItemTypesByParentTypeID.atx
-│   │   │   ├── a00000005.CatItemTypesByUUID.atx
-│   │   │   ├── a00000005.gdbindexes
-│   │   │   ├── a00000005.gdbtable
-│   │   │   ├── a00000005.gdbtablx
-│   │   │   ├── a00000006.CatRelsByDestinationID.atx
-│   │   │   ├── a00000006.CatRelsByOriginID.atx
-│   │   │   ├── a00000006.CatRelsByType.atx
-│   │   │   ├── a00000006.FDO_UUID.atx
-│   │   │   ├── a00000006.gdbindexes
-│   │   │   ├── a00000006.gdbtable
-│   │   │   ├── a00000006.gdbtablx
-│   │   │   ├── a00000007.CatRelTypesByBackwardLabel.atx
-│   │   │   ├── a00000007.CatRelTypesByDestItemTypeID.atx
-│   │   │   ├── a00000007.CatRelTypesByForwardLabel.atx
-│   │   │   ├── a00000007.CatRelTypesByName.atx
-│   │   │   ├── a00000007.CatRelTypesByOriginItemTypeID.atx
-│   │   │   ├── a00000007.CatRelTypesByUUID.atx
-│   │   │   ├── a00000007.gdbindexes
-│   │   │   ├── a00000007.gdbtable
-│   │   │   ├── a00000007.gdbtablx
-│   │   │   ├── a00000009.gdbindexes
-│   │   │   ├── a00000009.gdbtable
-│   │   │   ├── a00000009.gdbtablx
-│   │   │   ├── a00000009.horizon
-│   │   │   ├── a00000009.spx
-│   │   │   ├── gdb
-│   │   │   └── timestamps
 │   │   ├── EJI_DATADICTIONARY_2024.csv
 │   │   └── EJI_DATADICTIONARY_2024.xlsx
 │   ├── Eaton_Perimeter_20250121
@@ -80,10 +34,10 @@ The repository structure is shown below:
 │   │   └── Palisades_Perimieter_20250121.xml
 │   └── landsat8-2025-02-23-palisades-eaton.nc
 ├── eji.ipynb
+├── fire-analysis.pdf
 ├── fire-analysis.qmd
-├── media
-│   └── palisades.webp
-└── satellite.ipynb
+└── media
+    └── palisades.webp
 ```
 
 Data is stored in the "data" folder.
