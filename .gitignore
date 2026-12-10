@@ -2,6 +2,7 @@
 data/
 media/
 fire-analysis_files/
+fire-analysis.html
 
 # History files
 .Rhistory
