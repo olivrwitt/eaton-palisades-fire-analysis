@@ -1,7 +1,7 @@
 # Ignore
 data/
 media/
-
+fire-analysis_files/
 
 # History files
 .Rhistory
