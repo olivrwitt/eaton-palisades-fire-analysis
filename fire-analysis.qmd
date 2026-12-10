@@ -59,6 +59,8 @@ We need `numpy` and `pandas` for data wrangling and analysis, `geopandas` to wor
 import os
 
 # Solve proj/conda environment mismatch to aid plotting in correct CRS later on
+# Python uses "proj" database for coord transformations/crs, and is looking in the wrong place
+# The below code fixes that issue
 os.environ["PROJ_DATA"] = "/Applications/anaconda3/envs/eds220-env/share/proj"
 os.environ.pop("PROJ_LIB", None)
 
